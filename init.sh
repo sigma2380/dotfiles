@@ -85,6 +85,23 @@ main() {
     add_user "$user"
   done
 
+  # Let the switch-user shortcuts skip the password when that person is already logged in.
+  # If the check fails or is missing, LightDM falls back to the normal password prompt.
+  write_section "Passwordless Switch to Logged-in Users"
+  local pam_line="auth    sufficient      pam_exec.so quiet /usr/local/sbin/has-graphical-session"
+  sudo install -o root -g root -m 755 "$DOTFILES/system/has-graphical-session" /usr/local/sbin/has-graphical-session
+  if grep -q "has-graphical-session" /etc/pam.d/lightdm; then
+    echo "Already enabled."
+  else
+    sudo cp /etc/pam.d/lightdm /etc/pam.d/lightdm.bak
+    sudo sed -i "/^@include common-auth/i $pam_line" /etc/pam.d/lightdm
+    if grep -q "has-graphical-session" /etc/pam.d/lightdm; then
+      echo "Enabled. Original saved as /etc/pam.d/lightdm.bak"
+    else
+      echo "Couldn't find '@include common-auth' in /etc/pam.d/lightdm; skipped." >&2
+    fi
+  fi
+
   write_title "Complete. Next, each person logs in and runs $PUBLIC/init-user.sh"
 }
 

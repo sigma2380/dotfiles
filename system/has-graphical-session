@@ -1,0 +1,18 @@
+#!/bin/sh
+# Called by PAM (pam_exec) when LightDM logs someone in or switches to them.
+# Exits 0 if that person already has an open desktop session, which lets LightDM
+# switch to it without a password. Any other result falls back to the normal password prompt.
+# init.sh installs this as /usr/local/sbin/has-graphical-session.
+
+[ -n "$PAM_USER" ] || exit 1
+[ "$PAM_USER" != root ] || exit 1
+
+for session in $(/usr/bin/loginctl show-user "$PAM_USER" --property=Sessions --value 2>/dev/null); do
+  type=$(/usr/bin/loginctl show-session "$session" --property=Type --value 2>/dev/null)
+  state=$(/usr/bin/loginctl show-session "$session" --property=State --value 2>/dev/null)
+  # "closing" sessions are ones the person has logged out of; those still need a password.
+  case "$type:$state" in
+    x11:active | x11:online | wayland:active | wayland:online) exit 0 ;;
+  esac
+done
+exit 1
