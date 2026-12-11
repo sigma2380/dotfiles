@@ -57,6 +57,14 @@ main() {
   echo "code code/add-microsoft-repo boolean true" | sudo debconf-set-selections
   install_deb code "https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-x64"
 
+  # Apps not in apt, from Flathub. Installed for all users; Update Manager keeps them updated.
+  write_section "Add Flatpak apps"
+  sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+  packages=$(read_list "$DOTFILES/flatpaks.list")
+  for pkg in $packages; do
+    sudo flatpak install -y --noninteractive flathub "$pkg"
+  done
+
   # Upgrade all and clean up
   write_section "Upgrade all"
   sudo apt-get -y upgrade
