@@ -1,0 +1,7 @@
+# Packages init.sh installs with apt, one per line. Lines starting with # are ignored.
+git
+dconf-editor
+indicator-sound-switcher
+jq
+meld
+unzip

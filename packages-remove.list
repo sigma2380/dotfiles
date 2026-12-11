@@ -1,0 +1,3 @@
+# Packages init.sh removes if they're installed, one per line. Lines starting with # are ignored.
+firefox
+firefox-locale-en

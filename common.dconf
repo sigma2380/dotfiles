@@ -1,0 +1,24 @@
+# Desktop settings applied to every user by init-user.sh, with `dconf load / < common.dconf`.
+# Per-user theme, wallpaper and the switch-user shortcuts come from profiles.sh.
+
+[org/cinnamon/desktop/notifications]
+display-notifications=false
+
+[org/cinnamon/desktop/interface]
+clock-use-24h=false
+cursor-theme='Bibata-Modern-Classic'
+
+[org/gnome/desktop/interface]
+clock-format='12h'
+
+[com/linuxmint/updates]
+hide-systray=true
+
+[org/x/apps/portal]
+color-scheme='prefer-dark'
+
+[org/cinnamon/desktop/keybindings/media-keys]
+area-screenshot-clip=['<Shift>Print', '<Shift><Super>s']
+
+[org/cinnamon]
+enabled-extensions=['transparent-panels@germanfr', 'CinnamonBurnMyWindows@klangman']
