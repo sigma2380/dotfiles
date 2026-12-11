@@ -22,3 +22,8 @@ area-screenshot-clip=['<Shift>Print', '<Shift><Super>s']
 
 [org/cinnamon]
 enabled-extensions=['transparent-panels@germanfr', 'CinnamonBurnMyWindows@klangman']
+
+# Default terminal (Ctrl+Alt+T, "Open in Terminal")
+[org/cinnamon/desktop/applications/terminal]
+exec='alacritty'
+exec-arg='-e'

@@ -1,0 +1,12 @@
+# Alacritty settings, copied to ~/.config/alacritty/alacritty.toml by init-user.sh.
+# Needs Alacritty 0.13 or newer (Ubuntu 24.04 and later ship that).
+
+[selection]
+# Highlighting text copies it to the clipboard
+save_to_clipboard = true
+
+[mouse]
+# Right-click pastes the clipboard. In programs that use the mouse (vim, tmux), hold Shift.
+bindings = [
+  { mouse = "Right", action = "Paste" },
+]

@@ -35,6 +35,11 @@ main() {
   copy_extension_settings "CinnamonBurnMyWindows@klangman" "$here/extension-settings/$PROFILE_BMW"
   copy_extension_settings "transparent-panels@germanfr" "$here/extension-settings/tp.json"
 
+  write_section "App Settings"
+  mkdir -p "$HOME/.config/alacritty"
+  cp "$here/app-settings/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
+  echo "Alacritty settings copied."
+
   write_section "Desktop Settings"
   dconf load / < "$here/common.dconf"
   render_keybindings_dconf | dconf load /

@@ -75,7 +75,7 @@ main() {
   sudo mkdir -p "$PUBLIC"
   sudo chmod 777 "$PUBLIC"
   cp "$DOTFILES"/*.sh "$DOTFILES"/*.dconf "$PUBLIC"/
-  cp -r "$DOTFILES/wallpapers" "$DOTFILES/extension-settings" "$PUBLIC"/
+  cp -r "$DOTFILES/wallpapers" "$DOTFILES/extension-settings" "$DOTFILES/app-settings" "$PUBLIC"/
   sudo chmod 777 "$PUBLIC"/*.sh
 
   # Add users
