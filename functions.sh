@@ -3,13 +3,13 @@
 
 function write_title() {
   tput setaf 2 2>/dev/null || true
-  echo "$1"
+  echo "$1 ($(date +%H:%M:%S))"
   tput sgr0 2>/dev/null || true
 }
 
 function write_section() {
   tput setaf 4 2>/dev/null || true
-  echo "$1"
+  echo "$1 ($(date +%H:%M:%S))"
   tput sgr0 2>/dev/null || true
 }
 
