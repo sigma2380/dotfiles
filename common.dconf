@@ -18,7 +18,7 @@ hide-systray=true
 color-scheme='prefer-dark'
 
 [org/cinnamon/desktop/keybindings/media-keys]
-area-screenshot-clip=['<Shift>Print', '<Shift><Super>s']
+area-screenshot=['<Shift>Print', '<Shift><Super>s']
 
 [org/cinnamon]
 enabled-extensions=['transparent-panels@germanfr', 'CinnamonBurnMyWindows@klangman']
