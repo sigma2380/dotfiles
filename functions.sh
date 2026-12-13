@@ -58,7 +58,7 @@ function load_profile() {
   local entry
   for entry in "${PROFILES[@]}"; do
     IFS='|' read -r PROFILE_USER PROFILE_LABEL PROFILE_KEY PROFILE_ACCENT \
-      PROFILE_WALLPAPER PROFILE_BMW PROFILE_PINS <<< "$entry"
+      PROFILE_WALLPAPER PROFILE_BMW PROFILE_PINS PROFILE_GIT_NAME PROFILE_GIT_EMAIL <<< "$entry"
     if [[ $PROFILE_USER == "$1" ]]; then
       return 0
     fi

@@ -39,6 +39,14 @@ main() {
   mkdir -p "$HOME/.config/alacritty"
   cp "$here/app-settings/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
   echo "Alacritty settings copied."
+  git config --global init.defaultBranch main
+  if [[ -n $PROFILE_GIT_NAME ]]; then
+    git config --global user.name "$PROFILE_GIT_NAME"
+  fi
+  if [[ -n $PROFILE_GIT_EMAIL ]]; then
+    git config --global user.email "$PROFILE_GIT_EMAIL"
+  fi
+  echo "Git settings applied."
 
   write_section "Desktop Settings"
   dconf load / < "$here/common.dconf"
