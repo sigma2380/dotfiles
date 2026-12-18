@@ -1,2 +1,3 @@
 # Flatpak apps init.sh installs from Flathub for all users, one per line. Lines starting with # are ignored.
 com.bambulab.BambuStudio
+com.spotify.Client

@@ -11,9 +11,9 @@
 # Apps to pin are .desktop names separated by spaces.
 # Git name and email are optional; leave them off to skip setting a git identity.
 PROFILES=(
-  "scott|Scott|s|Teal|spiritedaway.png|bmw-scott.json|thunderbird.desktop google-chrome.desktop code.desktop Alacritty.desktop|Scott Seifert|web@solarrun.com"
-  "chase|Chase|c||frogfly.jpg|bmw-scott.json|google-chrome.desktop"
-  "zach|Zach|z|Orange|rockyshore-3.jpg|bmw-zach.json|google-chrome.desktop"
-  "katie|Katie|k|Purple|bunny.jpg|bmw-scott.json|google-chrome.desktop"
+  "scott|Scott|s|Teal|spiritedaway.png|bmw-scott.json|thunderbird.desktop google-chrome.desktop code.desktop Alacritty.desktop com.spotify.Client.desktop|Scott Seifert|web@solarrun.com"
+  "chase|Chase|c||frogfly.jpg|bmw-scott.json|google-chrome.desktop com.spotify.Client.desktop"
+  "zach|Zach|z|Orange|rockyshore-3.jpg|bmw-zach.json|google-chrome.desktop com.spotify.Client.desktop"
+  "katie|Katie|k|Purple|bunny.jpg|bmw-scott.json|google-chrome.desktop com.spotify.Client.desktop"
 #  "so|SO|o|Sand|minions.jpg|bmw-scott.json|google-chrome.desktop"
 )
