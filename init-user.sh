@@ -31,6 +31,13 @@ main() {
   install_extension "transparent-panels@germanfr"
   install_extension "CinnamonBurnMyWindows@klangman"
 
+  # Applets are per person: only Scott gets the CPU monitor.
+  if [[ $PROFILE_USER == scott ]]; then
+    write_section "Panel Applets"
+    install_applet "multicore-sys-monitor@ccadeptic23"
+    enable_applet "multicore-sys-monitor@ccadeptic23"
+  fi
+
   write_section "Extension Customizations"
   copy_extension_settings "CinnamonBurnMyWindows@klangman" "$here/extension-settings/$PROFILE_BMW"
   copy_extension_settings "transparent-panels@germanfr" "$here/extension-settings/tp.json"

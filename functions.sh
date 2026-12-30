@@ -120,6 +120,38 @@ function install_extension() {
   echo "$uuid installed."
 }
 
+# Downloads a Cinnamon applet from cinnamon-spices and unpacks it for the current user.
+function install_applet() {
+  local uuid=$1 zip
+  zip=$(mktemp)
+  curl -fsSL "https://cinnamon-spices.linuxmint.com/files/applets/$uuid.zip" -o "$zip"
+  mkdir -p "$HOME/.local/share/cinnamon/applets"
+  unzip -oq "$zip" -d "$HOME/.local/share/cinnamon/applets"
+  rm -f "$zip"
+  echo "$uuid installed."
+}
+
+# Adds an applet to the right side of the first panel, skipping it if already on a panel.
+# The applet goes before the existing right-side applets (order 0).
+function enable_applet() {
+  local uuid=$1 current updated
+  current=$(gsettings get org.cinnamon enabled-applets)
+  if [[ $current == *":$uuid:"* ]]; then
+    echo "$uuid already on the panel."
+    return 0
+  fi
+  updated=$(python3 -I - "$uuid" "$current" <<'PY'
+import ast, sys
+uuid, current = sys.argv[1], ast.literal_eval(sys.argv[2])
+next_id = max([int(e.split(":")[-1]) for e in current] + [0]) + 1
+current.append(f"panel1:right:0:{uuid}:{next_id}")
+print(current)
+PY
+)
+  gsettings set org.cinnamon enabled-applets "$updated"
+  echo "$uuid added to the panel."
+}
+
 # Copies a settings file into place for an extension. Creates the folder if Cinnamon hasn't yet.
 function copy_extension_settings() {
   local uuid=$1 source=$2
