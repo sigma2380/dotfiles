@@ -62,6 +62,9 @@ main() {
   render_keybindings_dconf | dconf load /
   render_user_dconf "$here" | dconf load /
 
+  write_section "Hide Bluetooth Icon"
+  hide_bluetooth_icon
+
   write_section "Pin Apps"
   # shellcheck disable=SC2086 # PROFILE_PINS is a space-separated list
   pin_apps $PROFILE_PINS

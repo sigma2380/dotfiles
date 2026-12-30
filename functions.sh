@@ -187,6 +187,19 @@ function pin_apps() {
   fi
 }
 
+# Stops Blueman's tray icon from starting at login for the current user. Bluetooth itself keeps
+# working, and blueman-manager still opens the full settings.
+function hide_bluetooth_icon() {
+  mkdir -p "$HOME/.config/autostart"
+  printf '%s\n' \
+    "[Desktop Entry]" \
+    "Type=Application" \
+    "Name=Blueman Applet" \
+    "Exec=blueman-applet" \
+    "Hidden=true" > "$HOME/.config/autostart/blueman.desktop"
+  echo "Bluetooth tray icon hidden."
+}
+
 # Restarts Cinnamon so new settings and extensions load. nohup keeps it alive if the terminal closes.
 function restart_cinnamon() {
   nohup cinnamon --replace >/dev/null 2>&1 &
