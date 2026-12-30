@@ -36,6 +36,8 @@ main() {
     write_section "Panel Applets"
     install_applet "multicore-sys-monitor@ccadeptic23"
     enable_applet "multicore-sys-monitor@ccadeptic23"
+    # Disks, network devices and the battery are left empty in this file; the applet detects them on first load.
+    copy_extension_settings "multicore-sys-monitor@ccadeptic23" "$here/extension-settings/multicore-sys-monitor.json"
   fi
 
   write_section "Extension Customizations"
